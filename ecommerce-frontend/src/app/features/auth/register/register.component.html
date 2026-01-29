@@ -1,0 +1,149 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h1>Créer un compte</h1>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <!-- Email Field -->
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          [attr.aria-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched"
+        >
+        @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+          @if (registerForm.get('email')?.hasError('required')) {
+            <div class="error">L'email est requis</div>
+          }
+          @if (registerForm.get('email')?.hasError('email')) {
+            <div class="error">Veuillez entrer une adresse email valide</div>
+          }
+        }
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-field">
+        <label for="password">Mot de passe</label>
+        <div class="password-input-wrapper">
+          <input
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            [attr.aria-invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched"
+          >
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="togglePasswordVisibility()"
+            aria-label="Afficher/masquer le mot de passe"
+          >
+            {{ showPassword ? 'Masquer' : 'Afficher' }}
+          </button>
+        </div>
+
+        <!-- Password Requirements (shown always) -->
+        <ul class="password-requirements">
+          <li [class.met]="passwordRequirements.minLength">Au moins 8 caractères</li>
+          <li [class.met]="passwordRequirements.hasNumber">Contient un chiffre</li>
+          <li [class.met]="passwordRequirements.hasLetter">Contient une lettre</li>
+        </ul>
+
+        @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+          @if (registerForm.get('password')?.hasError('required')) {
+            <div class="error">Le mot de passe est requis</div>
+          }
+          @if (registerForm.get('password')?.hasError('minLength') || registerForm.get('password')?.hasError('pattern')) {
+            <div class="error">Le mot de passe doit respecter toutes les exigences ci-dessus</div>
+          }
+        }
+      </div>
+
+      <!-- First Name Field -->
+      <div class="form-field">
+        <label for="firstName">Prénom</label>
+        <input
+          id="firstName"
+          type="text"
+          formControlName="firstName"
+          [attr.aria-invalid]="registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched"
+        >
+        @if (registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched) {
+          <div class="error">Le prénom est requis</div>
+        }
+      </div>
+
+      <!-- Last Name Field -->
+      <div class="form-field">
+        <label for="lastName">Nom</label>
+        <input
+          id="lastName"
+          type="text"
+          formControlName="lastName"
+          [attr.aria-invalid]="registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched"
+        >
+        @if (registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched) {
+          <div class="error">Le nom est requis</div>
+        }
+      </div>
+
+      <!-- Phone Field (Optional) -->
+      <div class="form-field">
+        <label for="phone">Téléphone (optionnel)</label>
+        <input
+          id="phone"
+          type="tel"
+          formControlName="phone"
+        >
+      </div>
+
+      <!-- Address Field (Optional) -->
+      <div class="form-field">
+        <label for="address">Adresse (optionnel)</label>
+        <input
+          id="address"
+          type="text"
+          formControlName="address"
+        >
+      </div>
+
+      <!-- Success Message -->
+      @if (successMessage) {
+        <div class="alert alert-success">
+          {{ successMessage }}
+        </div>
+      }
+
+      <!-- Error Message -->
+      @if (errorMessage) {
+        <div class="alert alert-error">
+          {{ errorMessage }}
+          @if (errorMessage.includes('déjà utilisé')) {
+            <a routerLink="/login" class="error-link">Se connecter</a>
+          }
+          @if (errorMessage.includes('réseau')) {
+            <button type="button" class="retry-button" (click)="retry()">Réessayer</button>
+          }
+        </div>
+      }
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="isLoading"
+      >
+        @if (isLoading) {
+          <span class="spinner"></span>
+          <span>Création en cours...</span>
+        } @else {
+          <span>Créer mon compte</span>
+        }
+      </button>
+    </form>
+
+    <p class="form-footer">
+      Déjà un compte ? <a routerLink="/login">Se connecter</a>
+    </p>
+  </div>
+</div>
